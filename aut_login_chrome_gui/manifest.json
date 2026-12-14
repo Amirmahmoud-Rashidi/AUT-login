@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "AUT Ultimate Login",
-  "version": "4.1",
+  "name": "AUT Login",
+  "version": "4.4",
   "permissions": [
     "storage",
     "tabs"
@@ -12,7 +12,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "تنظیمات AUT Ultimate Login",
+    "default_title": "تنظیمات AUT Login",
     "default_icon": {
       "48": "icon.png",
       "96": "icon.png"
@@ -36,6 +36,7 @@
         "*://lmshome.aut.ac.ir/*"
       ],
       "js": [
+        "sites.js",
         "content.js"
       ],
       "run_at": "document_idle"

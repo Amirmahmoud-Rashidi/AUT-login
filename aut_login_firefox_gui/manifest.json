@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AUT-Login",
-  "version": "4.3",
+  "version": "4.4",
   "permissions": [
     "storage",
     "tabs"
@@ -39,6 +39,7 @@
         "*://lmshome.aut.ac.ir/*"
       ],
       "js": [
+        "sites.js",
         "content.js"
       ],
       "run_at": "document_idle"

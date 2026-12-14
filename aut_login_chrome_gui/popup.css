@@ -196,3 +196,46 @@ input:focus {
   color: #64748b;
   text-align: center;
 }
+
+.settings {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.settings h2 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.settings h3 {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  margin: 10px 0 6px;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switch-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  accent-color: #1e3a8a;
+  cursor: pointer;
+}
+
+.host {
+  color: #64748b;
+  font-size: 10.5px;
+  font-family: Consolas, "Courier New", monospace;
+}

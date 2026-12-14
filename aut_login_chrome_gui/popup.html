@@ -21,7 +21,7 @@
 
     <form id="credentialsForm" class="form" novalidate>
       <div class="field-group">
-        <label for="usernameInput">نام کاربری (شماره دانشجویی / ایمیل)</label>
+        <label for="usernameInput">نام کاربری (ایمیل)</label>
         <input
           type="text"
           id="usernameInput"
@@ -56,11 +56,24 @@
       <p id="feedbackMsg" class="feedback" aria-live="polite"></p>
     </form>
 
+    <section class="settings">
+      <h2>تنظیمات</h2>
+
+      <label class="switch-row" for="bgToggle">
+        <input type="checkbox" id="bgToggle" />
+        <span>ورود خودکار اینترنت هنگام باز شدن مرورگر (پس‌زمینه)</span>
+      </label>
+
+      <h3>سایت‌هایی که ورود خودکار روی آن‌ها فعال باشد</h3>
+      <div id="sitesList" class="sites-list"></div>
+    </section>
+
     <footer class="footer">
       اطلاعات ورود فقط به صورت محلی روی مرورگر شما ذخیره می‌شود.
     </footer>
   </div>
 
+  <script src="sites.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

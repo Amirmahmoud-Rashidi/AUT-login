@@ -65,6 +65,46 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   });
 
+  // ---------- تنظیمات قابلیت پس‌زمینه و فعال/غیرفعال بودن سایت‌ها ----------
+  const bgToggle = document.getElementById('bgToggle');
+  const sitesList = document.getElementById('sitesList');
+
+  chrome.storage.local.get(AUT_SETTINGS_DEFAULTS, (settings) => {
+    bgToggle.checked = settings.aut_bg_enabled;
+
+    AUT_SITES.forEach(({ host, label }) => {
+      const row = document.createElement('label');
+      row.className = 'switch-row';
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.dataset.host = host;
+      checkbox.checked = settings.aut_sites_enabled[host] !== false;
+
+      const text = document.createElement('span');
+      text.textContent = label + ' ';
+      const hostTag = document.createElement('bdi');
+      hostTag.dir = 'ltr';
+      hostTag.className = 'host';
+      hostTag.textContent = host;
+      text.appendChild(hostTag);
+
+      row.append(checkbox, text);
+      sitesList.appendChild(row);
+
+      checkbox.addEventListener('change', () => {
+        chrome.storage.local.get(AUT_SETTINGS_DEFAULTS, (current) => {
+          const sites = { ...current.aut_sites_enabled, [host]: checkbox.checked };
+          chrome.storage.local.set({ aut_sites_enabled: sites });
+        });
+      });
+    });
+  });
+
+  bgToggle.addEventListener('change', () => {
+    chrome.storage.local.set({ aut_bg_enabled: bgToggle.checked });
+  });
+
   // پاک کردن اطلاعات ذخیره‌شده
   clearBtn.addEventListener('click', () => {
     chrome.storage.local.remove(['aut_username', 'aut_password'], () => {

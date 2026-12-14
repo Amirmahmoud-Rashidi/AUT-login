@@ -43,6 +43,10 @@ const SPECIAL_KEYWORD = ['ورود از','ورود با'];  // کلیدواژه 
 const RETRY_DELAYS_MS = [2000, 4000];
 const CLICK_DELAY_MS = 500;
 
+// آیا کاربر ورود خودکار را برای همین سایت فعال گذاشته است؟ (پیش‌فرض: بله)
+const CURRENT_HOST = window.location.hostname;
+let siteEnabled = true;
+
 // ============================================================
 // بارگذاری اطلاعات ورود از حافظه محلی افزونه
 // ============================================================
@@ -52,6 +56,15 @@ function loadCredentialsFromStorage() {
     chrome.storage.local.get(['aut_username', 'aut_password'], (result) => {
       CREDENTIALS.username = result.aut_username || null;
       CREDENTIALS.password = result.aut_password || null;
+      resolve();
+    });
+  });
+}
+
+function loadSiteSettings() {
+  return new Promise((resolve) => {
+    chrome.storage.local.get(AUT_SETTINGS_DEFAULTS, (settings) => {
+      siteEnabled = settings.aut_sites_enabled[CURRENT_HOST] !== false;
       resolve();
     });
   });
@@ -273,6 +286,8 @@ function clickPortalSsoEntry() {
 // ============================================================
 
 function runAutomation() {
+  if (!siteEnabled) return;
+
   const url = window.location.href;
 
   if (isLoginPage(url)) {
@@ -284,6 +299,7 @@ function runAutomation() {
 
 async function initAutomation() {
   await loadCredentialsFromStorage();
+  await loadSiteSettings();
   runAutomation();
 
   // چک کردن مجدد (برای سایت‌هایی مثل سامانه دروس که المان‌ها را دیر لود می‌کنند)
@@ -293,6 +309,18 @@ async function initAutomation() {
 // اگر کاربر هنگام باز بودن صفحه ورود، اطلاعات را در GUI افزونه ذخیره کند، بلافاصله اعمال شود
 chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName !== 'local') return;
+
+  // کاربر هنگام باز بودن صفحه، تیک این سایت را تغییر داده است
+  if (changes.aut_sites_enabled) {
+    const sites = changes.aut_sites_enabled.newValue || {};
+    const nowEnabled = sites[CURRENT_HOST] !== false;
+    const wasEnabled = siteEnabled;
+    siteEnabled = nowEnabled;
+    if (nowEnabled && !wasEnabled) {
+      loginAttempted = false;
+      runAutomation();
+    }
+  }
 
   if (changes.aut_username) {
     CREDENTIALS.username = changes.aut_username.newValue || null;
