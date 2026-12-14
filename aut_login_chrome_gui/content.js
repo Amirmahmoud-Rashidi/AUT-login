@@ -27,17 +27,19 @@ const LOGIN_FIELD_SELECTOR_SETS = [
 ];
 
 const LOGIN_BUTTON_SELECTORS = [
+  'button.login-action',
+  'button[type="button"]',
+  'button[type="button"].login-action',
   'button[type="submit"]',
   'input[type="submit"]',
   '.btn-primary',
   '#login-btn',
   '.buttonLogin',
 ];
-
-const SSO_LINK_SELECTOR = 'a[href*="sso"], a[href*="Sso"], a[href*="cas"]';
-const SSO_BUTTON_KEYWORDS = ['ورود از درگاه','ورود به سامانه'];
-const SPECIAL_SITE = ['internet.aut.ac.ir','accounts.aut.ac.ir','webmail.aut.ac.ir']; // دامنه سایت استثنا
-const SPECIAL_KEYWORD = 'ورود';  // کلیدواژه مخصوص همین سایت
+const SSO_LINK_SELECTOR = 'a[href*="authCASattras=CASattras"]';
+const SSO_BUTTON_KEYWORDS = ['ورود از درگاه','ورود با سامانه', 'ورود به سامانه','ورود از طریق احراز'];
+const SPECIAL_SITE = ['internet.aut.ac.ir','accounts.aut.ac.ir','webmail.aut.ac.ir', 'courses.aut.ac.ir']; // دامنه سایت استثنا
+const SPECIAL_KEYWORD = ['ورود از','ورود با'];  // کلیدواژه مخصوص همین سایت
 const RETRY_DELAYS_MS = [2000, 4000];
 const CLICK_DELAY_MS = 500;
 
@@ -254,12 +256,15 @@ function clickPortalSsoEntry() {
   const ssoLink = findSsoLink();
   if (ssoLink) {
     superClick(ssoLink);
+    console.log("sso selector");
     return;
   }
 
   const ssoButton = findSsoButtonByText();
   if (ssoButton) {
     superClick(ssoButton);
+      console.log("sso botton selector");
+      return;
   }
 }
 
